@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Orders</h2>
+<table class="table table-striped mt-3">
+    <thead>
+        <tr><th>Order #</th><th>Client</th><th>Assigned To</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+    </thead>
+    <tbody>{% for order in orders %}
+        <tr>
+            <td>{{ order.order_number }}</td>
+            <td>{{ order.client.first_name }} {{ order.client.last_name }}</td>
+            <td>{{ order.assigned_employee.first_name }}</td>
+            <td><span class="status-badge status-{{ order.status.split()[0] }}">{{ order.status }}</span></td>
+            <td>{{ order.creation_date.strftime('%Y-%m-%d') }}</td>
+            <td><a href="{{ url_for('order_detail', id=order.id) }}" class="btn btn-sm btn-info">View</a></td>
+        </tr>
+    {% endfor %}</tbody>
+</table>
+{% endblock %}

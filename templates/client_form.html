@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if client %}Modifier{% else %}Ajouter{% endif %} un client</h2>
+<form method="POST">
+    <div class="row"><div class="col-md-6 mb-3"><label>Prénom</label><input type="text" name="first_name" class="form-control" value="{{ client.first_name if client else '' }}" required></div>
+    <div class="col-md-6 mb-3"><label>Nom</label><input type="text" name="last_name" class="form-control" value="{{ client.last_name if client else '' }}" required></div></div>
+    <div class="mb-3"><label>Société</label><input type="text" name="company" class="form-control" value="{{ client.company if client else '' }}"></div>
+    <div class="row"><div class="col-md-6 mb-3"><label>Téléphone</label><input type="text" name="phone" class="form-control" value="{{ client.phone if client else '' }}"></div>
+    <div class="col-md-6 mb-3"><label>Email</label><input type="email" name="email" class="form-control" value="{{ client.email if client else '' }}"></div></div>
+    <div class="mb-3"><label>Adresse</label><textarea name="address" class="form-control">{{ client.address if client else '' }}</textarea></div>
+    <div class="mb-3"><label>Notes</label><textarea name="notes" class="form-control">{{ client.notes if client else '' }}</textarea></div>
+    <button type="submit" class="btn btn-success">Enregistrer</button> <a href="{{ url_for('clients') }}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}

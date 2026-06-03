@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block login_content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-header text-white text-center" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" 
+                         alt="Company Logo" 
+                         style="max-width: 150px; margin-bottom: 15px; border-radius: 10px;">
+                    <h4>RMC Trading</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label>Username</label>
+                            <input type="text" name="username" class="form-control" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label>Password</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

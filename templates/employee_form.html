@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if employee %}Edit{% else %}Add{% endif %} Team Member</h2>
+<form method="POST">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>First Name</label>
+            <input type="text" name="first_name" class="form-control" value="{{ employee.first_name if employee else '' }}" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label>Last Name</label>
+            <input type="text" name="last_name" class="form-control" value="{{ employee.last_name if employee else '' }}" required>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label>Username</label>
+        <input type="text" name="username" class="form-control" value="{{ employee.username if employee else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" {% if not employee %}required{% endif %}>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>Email</label>
+            <input type="email" name="email" class="form-control" value="{{ employee.email if employee else '' }}">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label>Phone</label>
+            <input type="text" name="phone" class="form-control" value="{{ employee.phone if employee else '' }}">
+        </div>
+    </div>
+    {% if employee %}
+    <div class="mb-3">
+        <label>Status</label>
+        <select name="status" class="form-control">
+            <option value="Libre" {% if employee.status == 'Libre' %}selected{% endif %}>Free</option>
+            <option value="Occupé" {% if employee.status == 'Occupé' %}selected{% endif %}>Busy</option>
+        </select>
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" name="can_create_orders" class="form-check-input" id="can_create_orders" {% if employee and employee.can_create_orders %}checked{% endif %}>
+        <label class="form-check-label" for="can_create_orders">
+            <strong>📝 Allow this employee to create orders</strong>
+        </label>
+        <small class="d-block text-muted">If checked, the employee will be able to create new orders</small>
+    </div>
+    {% endif %}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{{ url_for('employees') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

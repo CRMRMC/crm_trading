@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Suppliers</h2>
+    <a href="{{ url_for('add_supplier') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Add Supplier
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Contact Phone</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Internal Notes</th>
+                        {% if can_edit %}
+                        <th>Actions</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for supplier in suppliers %}
+                    <tr>
+                        <td><strong>{{ supplier.name }}</strong></td>
+                        <td>{{ supplier.contact_phone or '-' }}</td>
+                        <td>{{ supplier.email or '-' }}</td>
+                        <td>{{ supplier.address[:50] + '...' if supplier.address and supplier.address|length > 50 else supplier.address or '-' }}</td>
+                        <td>{{ supplier.internal_notes[:50] + '...' if supplier.internal_notes and supplier.internal_notes|length > 50 else supplier.internal_notes or '-' }}</td>
+                        {% if can_edit %}
+                        <td>
+                            <a href="{{ url_for('edit_supplier', id=supplier.id) }}" class="btn btn-sm btn-warning">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <a href="{{ url_for('delete_supplier', id=supplier.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this supplier?')">
+                                <i class="fas fa-trash"></i> Delete
+                            </a>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="{% if can_edit %}6{% else %}5{% endif %}" class="text-center text-muted">
+                            No suppliers found. <a href="{{ url_for('add_supplier') }}">Add your first supplier</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

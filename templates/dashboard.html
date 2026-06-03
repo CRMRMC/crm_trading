@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Dashboard</h2>
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5>Total Orders</h5>
+                <h2>{{ total_orders }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5>Pending Orders</h5>
+                <h2>{{ pending_orders }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5>Clients</h5>
+                <h2>{{ clients_count }}</h2>
+            </div>
+        </div>
+    </div>
+    {% if current_user.role == 'admin' %}
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+               h5>Team</h5>
+                <h2>{{ employees_count }}</h2>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<h3 class="mt-4">Recent Orders</h3>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Order #</th><th>Client</th><th>Assigned To</th><th>Status</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td><a href="{{ url_for('order_detail', id=order.id) }}">{{ order.order_number }}</a></td>
+            <td>{{ order.client.first_name }} {{ order.client.last_name }}</td>
+            <td>{{ order.assigned_employee.first_name }} {{ order.assigned_employee.last_name }}</td>
+            <td><span class="status-badge status-{{ order.status.split()[0] }}">{{ order.status }}</span></td>
+            <td>{{ order.creation_date.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

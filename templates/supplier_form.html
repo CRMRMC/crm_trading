@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{% if supplier %}Edit Supplier{% else %}Add New Supplier{% endif %}</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Supplier Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ supplier.name if supplier else '' }}" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="contact_phone" class="form-label">Contact Phone</label>
+                            <input type="text" class="form-control" id="contact_phone" name="contact_phone" value="{{ supplier.contact_phone if supplier else '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ supplier.email if supplier else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea class="form-control" id="address" name="address" rows="2">{{ supplier.address if supplier else '' }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="internal_notes" class="form-label">Internal Notes</label>
+                        <textarea class="form-control" id="internal_notes" name="internal_notes" rows="3" placeholder="Private notes (only visible to admin)">{{ supplier.internal_notes if supplier else '' }}</textarea>
+                        <small class="text-muted">These notes are only visible to administrators.</small>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('suppliers') }}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> {% if supplier %}Save Changes{% else %}Create Supplier{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

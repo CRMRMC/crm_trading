@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>New Order</h2>
+<form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label>Client</label>
+        <select name="client_id" class="form-control" required>
+            {% for client in clients %}
+            <option value="{{ client.id }}">{{ client.first_name }} {{ client.last_name }} ({{ client.company }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Assign to</label>
+        <select name="employee_id" class="form-control">
+            {% for emp in employees %}
+            <option value="{{ emp.id }}">{{ emp.first_name }} {{ emp.last_name }} ({{ emp.status }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <input type="checkbox" name="auto_assign"> <label>Auto-assign (first free employee)</label>
+    </div>
+    <div class="mb-3">
+        <label>Order Text</label>
+        <textarea name="order_text" class="form-control" rows="5" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label>Attachments (images/PDF)</label>
+        <input type="file" name="attachments" class="form-control" multiple>
+    </div>
+    <button type="submit" class="btn btn-success">Create Order</button>
+    <a href="{{ url_for('orders') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

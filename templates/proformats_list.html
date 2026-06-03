@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Proformats List</h2>
+<table class="table table-striped mt-3">
+    <thead>
+        <tr><th>Proformat Ref</th><th>Order</th><th>Client</th><th>Supplier</th><th>Date</th><th>PDF</th></tr>
+    </thead>
+    <tbody>{% for pf in proformats %}
+        <tr>
+            <td>{{ pf.reference }}</td>
+            <td>{{ pf.order.order_number }}</td>
+            <td>{{ pf.order.client.first_name }} {{ pf.order.client.last_name }}</td>
+            <td>{{ pf.supplier.name }}</td>
+            <td>{{ pf.creation_date.strftime('%Y-%m-%d') }}</td>
+            <td><a href="{{ url_for('uploaded_file', folder='proformats', filename=pf.filename) }}" target="_blank" class="btn btn-sm btn-primary">View PDF</a></td>
+        </tr>
+    {% endfor %}</tbody>
+</table>
+{% endblock %}
